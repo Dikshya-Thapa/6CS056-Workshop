@@ -1,0 +1,26 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8688
+    [34mall[39m: [
+      [34;4mApp\Models\Course[39;24m {#8690
+        [34mid[39m: [35m3[39m,
+        [34mname[39m: [32m"[39m[32mBiology[39m[32m"[39m,
+        [34mdescription[39m: [32m"[39m[32mhuman and environment[39m[32m"[39m,
+        [34mduration[39m: [35m10[39m,
+        [34mfee[39m: [32m"[39m[32m20000.00[39m[32m"[39m,
+        [34mdifficulty[39m: [32m"[39m[32mMedium[39m[32m"[39m,
+        [34mis_active[39m: [35m1[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-11-14 17:37:11[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-11-14 17:37:11[39m[32m"[39m,
+      },
+      [34;4mApp\Models\Course[39;24m {#8689
+        [34mid[39m: [35m5[39m,
+        [34mname[39m: [32m"[39m[32mMathematics[39m[32m"[39m,
+        [34mdescription[39m: [32m"[39m[32mMathematics[39m[32m"[39m,
+        [34mduration[39m: [35m15[39m,
+        [34mfee[39m: [32m"[39m[32m15000.00[39m[32m"[39m,
+        [34mdifficulty[39m: [32m"[39m[32mHard[39m[32m"[39m,
+        [34mis_active[39m: [35m1[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-11-18 15:02:49[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-11-18 15:02:49[39m[32m"[39m,
+      },
+    ],
+  }
