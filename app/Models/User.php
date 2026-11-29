@@ -29,4 +29,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // One-to-many relationship
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
+
+    // Check whether the user is an administrator
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
 }
