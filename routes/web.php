@@ -30,7 +30,15 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
+    // Workshop 5: Student Search and Pagination
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
     Route::resource('students', StudentController::class);
+
+    // Workshop 5: Course Search
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
 
     Route::resource('courses', CourseController::class);
 

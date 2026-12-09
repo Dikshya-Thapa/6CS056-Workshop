@@ -4,21 +4,46 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
-    public function index(Request $request)
-{
-    $courses = $request->user()->role === 'admin'
-        ? Course::latest()->get()
-        : $request->user()->courses()->latest()->get();
+    public function index()
+    {
+        $user = auth()->user();
 
-    return view('course.list', [
-        'courses' => $courses,
-    ]);
-}
+        $courses = $this->isAdmin($user)
+            ? Course::latest()->get()
+            : $user->courses()->latest()->get();
+
+        return view('course.list', [
+            'courses' => $courses,
+        ]);
+    }
+
+    public function search(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        $user = $request->user();
+
+        $query = $this->isAdmin($user)
+            ? Course::query()
+            : $user->courses();
+
+        if ($search !== '') {
+            $query->where(
+                'name',
+                'like',
+                '%' . $search . '%'
+            );
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
+    }
 
     public function create()
     {
@@ -26,73 +51,109 @@ class CourseController extends Controller
     }
 
     public function store(Request $request)
-{
-    $validated = $request->validate($this->rules());
+    {
+        $validated = $request->validate($this->rules());
 
-    $course = $request->user()
-        ->courses()
-        ->create($validated);
+        $course = $request->user()
+            ->courses()
+            ->create($validated);
 
-    return redirect()
-        ->route('courses.index')
-        ->with('success', "Course {$course->name} created successfully.");
-}
+        return redirect()
+            ->route('courses.index')
+            ->with('success', "Course {$course->name} created successfully.");
+    }
 
     public function show(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        $this->authorizeCourse($course);
 
-    return view('course.detail', [
-        'course' => $course,
-    ]);
-}
+        return view('course.detail', [
+            'course' => $course,
+        ]);
+    }
 
     public function edit(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        $this->authorizeCourse($course);
 
-    return view('course.edit', [
-        'course' => $course,
-    ]);
-}
+        return view('course.edit', [
+            'course' => $course,
+        ]);
+    }
+
     public function update(Request $request, Course $course)
     {
-        Gate::authorize('manage-course', $course);
+        $this->authorizeCourse($course);
 
         $course->update(
-            $request->validate($this->rules())
+            $request->validate($this->rules($course))
         );
 
         return redirect()
-            ->route('courses.show', $course)
-            ->with('success', 'Course updated successfully!');
+            ->route('courses.index')
+            ->with('success', 'Course updated successfully.');
     }
 
-     public function destroy(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    public function destroy(Course $course)
+    {
+        $this->authorizeCourse($course);
 
-    $course->delete();
+        $course->delete();
 
-    return redirect()
-        ->route('courses.index')
-        ->with('success', 'Course deleted successfully.');
-}
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully.');
+    }
 
-    private function rules(): array
+    private function isAdmin($user)
+    {
+        return $user->role === 'admin' || (bool) $user->is_admin;
+    }
+
+    private function authorizeCourse(Course $course)
+    {
+        $user = auth()->user();
+
+        abort_unless(
+            $this->isAdmin($user) ||
+            (int) $course->user_id === (int) $user->id,
+            403
+        );
+    }
+
+    private function rules(?Course $course = null): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('courses', 'name')
+                    ->ignore($course?->id),
+            ],
+            'description' => [
+                'nullable',
+                'string',
+            ],
+            'duration' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'fee' => [
+                'required',
+                'numeric',
+                'min:0',
+            ],
             'difficulty' => [
                 'required',
-                Rule::in(['Easy', 'Medium', 'Hard']),
+                'string',
+                'max:255',
             ],
-
-            'is_active' => 'required|boolean',
+            'is_active' => [
+                'sometimes',
+                'boolean',
+            ],
         ];
     }
 }
