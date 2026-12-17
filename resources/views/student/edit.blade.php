@@ -1,40 +1,63 @@
-
 <x-layouts.app title="Edit Student">
 
-    <a class="back-link" href="{{ route('students.show', $student) }}">
-        &larr; Back to student
-    </a>
+    <div class="w-full max-w-2xl mx-auto">
 
-    <div class="page-heading">
-        <div>
-            <span class="eyebrow">STUDENTS</span>
-            <h1>Edit student</h1>
+        <div class="mb-6">
 
-            <p class="muted">
-                Update {{ $student->name }}'s details.
+            <span class="text-xs font-bold tracking-widest text-blue-600">
+                MANAGEMENT
+            </span>
+
+            <h1 class="mt-2 text-3xl font-bold text-gray-900">
+                Edit Student
+            </h1>
+
+            <p class="mt-1 text-sm text-gray-500">
+                Update existing student information.
             </p>
+
         </div>
-    </div>
 
-    <div class="panel form-panel">
-        <form method="POST"
-              action="{{ route('students.update', $student) }}">
-            @csrf
-            @method('PUT')
+        <div class="bg-white rounded-xl border border-gray-200
+                    shadow-sm p-4 sm:p-6 lg:p-8">
 
-            <x-students.form :student="$student" />
+            <form action="{{ route('students.update', $student) }}"
+                  method="POST"
+                  class="space-y-4">
 
-            <div class="form-actions">
-                <button class="btn" type="submit">
-                    Save changes
-                </button>
+                @csrf
+                @method('PUT')
 
-                <a class="btn btn-secondary"
-                   href="{{ route('students.show', $student) }}">
-                    Cancel
-                </a>
-            </div>
-        </form>
+                <x-students.form :student="$student" />
+
+                <div class="flex flex-col sm:flex-row gap-3
+                            mt-6 pt-5 border-t border-gray-200">
+
+                    <button type="submit"
+                            class="bg-blue-600 text-white px-5 py-2.5
+                                   rounded-lg font-semibold
+                                   hover:bg-blue-700 cursor-pointer
+                                   transition">
+
+                        Update Student
+
+                    </button>
+
+                    <a href="{{ route('students.index') }}"
+                       class="bg-gray-100 text-gray-700 px-5 py-2.5
+                              rounded-lg text-center font-medium
+                              hover:bg-gray-200 transition">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
 
 </x-layouts.app>
