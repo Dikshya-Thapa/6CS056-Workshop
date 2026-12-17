@@ -1,51 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
-</head>
-<body>
+<x-layouts.app title="Register">
 
-    <div class="auth-container">
-        <h1>Create Account</h1>
-        <p>Register to manage courses and students.</p>
+    <div class="flex items-center justify-center min-h-[65vh] py-8">
 
-        @if ($errors->any())
-            <div class="error">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
+        <div class="w-full max-w-md bg-white border border-gray-200
+                    rounded-xl shadow-sm p-6 sm:p-8">
+
+            <div class="text-center mb-6">
+
+                <span class="inline-flex bg-blue-600 text-white
+                             px-4 py-3 rounded-xl font-bold text-xl">
+
+                    TI
+
+                </span>
+
+                <h1 class="mt-4 text-2xl font-bold text-gray-900">
+                    Create Account
+                </h1>
+
+                <p class="mt-2 text-sm text-gray-500">
+                    Register for a Training Institute account.
+                </p>
+
             </div>
-        @endif
 
-        <form method="POST" action="{{ route('register.store') }}">
-            @csrf
+            <form action="{{ route('register.store') }}"
+                  method="POST"
+                  class="space-y-4">
 
-            <label>Full Name</label>
-            <input type="text" name="name"
-                   value="{{ old('name') }}" required>
+                @csrf
 
-            <label>Email Address</label>
-            <input type="email" name="email"
-                   value="{{ old('email') }}" required>
+                <x-form-input
+                    name="name"
+                    label="Full Name"
+                    autocomplete="name"
+                    required
+                />
 
-            <label>Password</label>
-            <input type="password" name="password" required>
+                <x-form-input
+                    name="email"
+                    label="Email Address"
+                    type="email"
+                    autocomplete="email"
+                    required
+                />
 
-            <label>Confirm Password</label>
-            <input type="password"
-                   name="password_confirmation" required>
+                <x-form-input
+                    name="password"
+                    label="Password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                />
 
-            <button type="submit">Register</button>
-        </form>
+                <x-form-input
+                    name="password_confirmation"
+                    label="Confirm Password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                />
 
-        <p>
-            Already have an account?
-            <a href="{{ route('login') }}">Login</a>
-        </p>
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white
+                               py-3 rounded-lg font-semibold
+                               hover:bg-blue-700 cursor-pointer">
+
+                    Register
+
+                </button>
+
+            </form>
+
+            <p class="mt-6 text-center text-sm text-gray-500">
+
+                Already have an account?
+
+                <a href="{{ route('login') }}"
+                   class="text-blue-600 font-semibold hover:underline">
+
+                    Login
+
+                </a>
+
+            </p>
+
+        </div>
+
     </div>
 
-</body>
-</html>
+</x-layouts.app>
