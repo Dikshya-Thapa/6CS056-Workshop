@@ -1,27 +1,48 @@
-
-@props(['title' => 'Dashboard'])
+@props(['title' => 'Training Institute'])
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
 
     <title>{{ $title }} | Training Institute</title>
 
-    <link rel="stylesheet"
-          href="{{ asset('css/workshop2.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
 
-<body>
+<body class="min-h-screen flex flex-col bg-gray-50
+             text-gray-900 antialiased">
+
     <x-navbar />
 
-    <main class="container">
+    <main class="flex-1 w-full max-w-7xl mx-auto
+                 px-4 py-6 sm:px-6 lg:px-8">
+
         <x-alert />
 
         {{ $slot }}
+
     </main>
 
     <x-footer />
+
+    @auth
+
+        
+
+        <x-logout-modal />
+
+    @endauth
+
 </body>
+
 </html>
