@@ -1,116 +1,142 @@
 <x-layouts.app title="Courses">
 
-    <div class="page-heading">
+    <div class="flex flex-col gap-4 mb-6
+                md:flex-row md:items-center md:justify-between">
+
         <div>
-            <span class="eyebrow">MANAGEMENT</span>
+            <span class="text-xs font-bold tracking-widest text-blue-600">
+                MANAGEMENT
+            </span>
 
-            <h1>Courses</h1>
+            <h1 class="mt-2 text-3xl font-bold text-gray-900">
+                Courses
+            </h1>
 
-            <p class="muted">
+            <p class="mt-1 text-sm text-gray-500">
                 Organize the training courses available to students.
             </p>
         </div>
 
-        <a href="{{ route('courses.create') }}" class="btn">
+        <a href="{{ route('courses.create') }}"
+           class="inline-flex items-center justify-center
+                  bg-blue-600 text-white px-5 py-2.5
+                  rounded-lg font-medium hover:bg-blue-700">
+
             + Add course
+
         </a>
+
     </div>
 
-    @if(session('success'))
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div class="mb-6">
 
-    <div class="form-group" style="margin-bottom: 20px;">
+        <label for="course-search"
+               class="block mb-2 text-sm font-semibold text-gray-700">
 
-        <label for="course-search">
             Search Courses
+
         </label>
 
         <input
             type="search"
             id="course-search"
             placeholder="Search by course name..."
-            style="
-                display: block;
-                width: 100%;
-                max-width: 350px;
-                padding: 12px;
-                margin-top: 8px;
-                border: 1px solid #d1d5db;
-                border-radius: 8px;
-            "
+            class="block w-full sm:max-w-sm rounded-lg
+                   border border-gray-300 bg-white px-4 py-3
+                   focus:border-blue-500 focus:ring-2
+                   focus:ring-blue-200 focus:outline-none"
         >
 
     </div>
 
-    <div class="panel table-panel">
+    <div class="bg-white border border-gray-200
+                rounded-xl shadow-sm">
 
-        <div class="table-scroll">
+        <div class="overflow-x-auto">
 
-            <table>
+            <table class="w-full min-w-[850px] text-left text-sm">
 
-                <thead>
+                <thead class="bg-gray-100 text-gray-600">
+
                     <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Duration</th>
-                        <th>Fee</th>
-                        <th>Difficulty</th>
-                        <th>Status</th>
-                        <th>Actions</th>
+                        <th class="px-4 py-3 font-semibold">S.N.</th>
+                        <th class="px-4 py-3 font-semibold">Name</th>
+                        <th class="px-4 py-3 font-semibold">Duration</th>
+                        <th class="px-4 py-3 font-semibold">Fee</th>
+                        <th class="px-4 py-3 font-semibold">Difficulty</th>
+                        <th class="px-4 py-3 font-semibold">Status</th>
+                        <th class="px-4 py-3 font-semibold">Actions</th>
                     </tr>
+
                 </thead>
 
                 <tbody id="course-results">
 
                     @forelse($courses as $course)
 
-                        <tr>
+                        <tr class="border-b border-gray-100
+                                   hover:bg-gray-50">
 
-                            <td>{{ $course->id }}</td>
+                            <td class="px-4 py-4 text-gray-500">
+                                  {{ $loop->iteration }}
+                            </td>
+                            <td class="px-4 py-4 font-semibold">
+                                {{ $course->name }}
+                            </td>
 
-                            <td>{{ $course->name }}</td>
+                            <td class="px-4 py-4 whitespace-nowrap">
+                                {{ $course->duration }}
+                            </td>
 
-                            <td>{{ $course->duration }}</td>
-
-                            <td>
+                            <td class="px-4 py-4 whitespace-nowrap">
                                 Rs. {{ number_format($course->fee, 2) }}
                             </td>
 
-                            <td>{{ $course->difficulty }}</td>
-
-                            <td>
-                                {{ $course->is_active ? 'Active' : 'Inactive' }}
+                            <td class="px-4 py-4 capitalize">
+                                {{ $course->difficulty }}
                             </td>
 
-                            <td>
+                            <td class="px-4 py-4">
 
-                                <a href="{{ route('courses.show', $course) }}">
-                                    View
-                                </a>
+                                <span class="px-3 py-1 rounded-full
+                                    text-xs font-semibold
+                                    {{ $course->is_active
+                                        ? 'bg-green-100 text-green-700'
+                                        : 'bg-gray-100 text-gray-600' }}">
 
-                                <a href="{{ route('courses.edit', $course) }}">
-                                    Edit
-                                </a>
+                                    {{ $course->is_active
+                                        ? 'Active'
+                                        : 'Inactive' }}
 
-                                <form
-                                    action="{{ route('courses.destroy', $course) }}"
-                                    method="POST"
-                                    class="inline-form"
-                                    style="display: inline;"
-                                    onsubmit="return confirm('Are you sure you want to delete this record?')"
-                                >
+                                </span>
 
-                                    @csrf
-                                    @method('DELETE')
+                            </td>
 
-                                    <button type="submit" class="btn">
-                                        Delete
-                                    </button>
+                            <td class="px-4 py-4 whitespace-nowrap">
 
-                                </form>
+                                <div class="flex items-center gap-3">
+
+                                    <a href="{{ route('courses.show', $course) }}"
+                                       class="text-blue-600 font-medium
+                                              hover:underline">
+
+                                        View
+
+                                    </a>
+
+                                    <a href="{{ route('courses.edit', $course) }}"
+                                       class="text-amber-600 font-medium
+                                              hover:underline">
+
+                                        Edit
+
+                                    </a>
+
+                                    <x-delete-form
+                                        :action="route('courses.destroy', $course)"
+                                    />
+
+                                </div>
 
                             </td>
 
@@ -119,9 +145,14 @@
                     @empty
 
                         <tr>
-                            <td colspan="7">
+
+                            <td colspan="7"
+                                class="px-4 py-10 text-center text-gray-500">
+
                                 No courses found.
+
                             </td>
+
                         </tr>
 
                     @endforelse
@@ -144,7 +175,6 @@
 
         let courseController = null;
 
-
         function escapeHtml(value) {
 
             const element = document.createElement('div');
@@ -152,28 +182,22 @@
             element.textContent = value ?? '';
 
             return element.innerHTML;
-
         }
-
 
         async function searchCourses(search) {
 
-            // Cancel the previous request
             if (courseController) {
                 courseController.abort();
             }
 
-            // Create a new AbortController
             courseController = new AbortController();
 
-            // Create search query parameters
             const params = new URLSearchParams({
                 search: search
             });
 
             try {
 
-                // Send Fetch API request
                 const response = await fetch(
                     `{{ route('courses.search') }}?${params}`,
                     {
@@ -185,21 +209,21 @@
                     }
                 );
 
-                // Check response status
                 if (!response.ok) {
                     throw new Error('Failed to load courses');
                 }
 
-                // Convert response to JSON
                 const courses = await response.json();
 
-                // Handle empty search results
                 if (courses.length === 0) {
 
                     courseResults.innerHTML = `
                         <tr>
-                            <td colspan="7">
+                            <td colspan="7"
+                                class="px-4 py-10 text-center text-gray-500">
+
                                 No courses found.
+
                             </td>
                         </tr>
                     `;
@@ -207,116 +231,140 @@
                     return;
                 }
 
-                // Update course table
                 courseResults.innerHTML = courses
-                    .map(course => buildTableRow(course))
+                     .map((course, index) => buildTableRow(course, index + 1))
                     .join('');
 
             } catch (error) {
 
-                // Ignore cancelled requests
                 if (error.name === 'AbortError') {
                     return;
                 }
 
-                // Handle genuine errors
                 console.error(error);
 
                 courseResults.innerHTML = `
                     <tr>
-                        <td colspan="7">
+                        <td colspan="7"
+                            class="px-4 py-10 text-center text-red-600">
+
                             Failed to load courses.
+
                         </td>
                     </tr>
                 `;
             }
-
         }
 
-
-        function buildTableRow(course) {
+         function buildTableRow(course, serialNumber) {
 
             const csrfToken = @json(csrf_token());
 
             const id = Number(course.id);
 
-            const status = Number(course.is_active) === 1
-                ? 'Active'
-                : 'Inactive';
+            const active = Number(course.is_active) === 1;
+
+            const status = active ? 'Active' : 'Inactive';
+
+            const statusClass = active
+                ? 'bg-green-100 text-green-700'
+                : 'bg-gray-100 text-gray-600';
 
             return `
-                <tr>
+                <tr class="border-b border-gray-100 hover:bg-gray-50">
 
-                    <td>${id}</td>
+                    <td class="px-4 py-4 text-gray-500">
+                        #${id}
+                    </td>
 
-                    <td>${escapeHtml(course.name)}</td>
+                    <td class="px-4 py-4 font-semibold">
+                        ${escapeHtml(course.name)}
+                    </td>
 
-                    <td>${escapeHtml(course.duration)}</td>
+                    <td class="px-4 py-4 whitespace-nowrap">
+                        ${escapeHtml(course.duration)}
+                    </td>
 
-                    <td>
+                    <td class="px-4 py-4 whitespace-nowrap">
                         Rs. ${Number(course.fee).toFixed(2)}
                     </td>
 
-                    <td>${escapeHtml(course.difficulty)}</td>
+                    <td class="px-4 py-4 capitalize">
+                        ${escapeHtml(course.difficulty)}
+                    </td>
 
-                    <td>${status}</td>
+                    <td class="px-4 py-4">
 
-                    <td>
+                        <span class="px-3 py-1 rounded-full
+                                     text-xs font-semibold ${statusClass}">
 
-                        <a href="/courses/${id}">
-                            View
-                        </a>
+                            ${status}
 
-                        <a href="/courses/${id}/edit">
-                            Edit
-                        </a>
+                        </span>
 
-                        <form
-                            action="/courses/${id}"
-                            method="POST"
-                            class="inline-form"
-                            style="display: inline;"
-                            onsubmit="return confirm('Are you sure you want to delete this record?')"
-                        >
+                    </td>
 
-                            <input
-                                type="hidden"
-                                name="_token"
-                                value="${csrfToken}"
-                            >
+                    <td class="px-4 py-4 whitespace-nowrap">
 
-                            <input
-                                type="hidden"
-                                name="_method"
-                                value="DELETE"
-                            >
+                        <div class="flex items-center gap-3">
 
-                            <button type="submit" class="btn">
-                                Delete
-                            </button>
+                            <a href="/courses/${id}"
+                               class="text-blue-600 font-medium
+                                      hover:underline">
 
-                        </form>
+                                View
+
+                            </a>
+
+                            <a href="/courses/${id}/edit"
+                               class="text-amber-600 font-medium
+                                      hover:underline">
+
+                                Edit
+
+                            </a>
+
+                            <form action="/courses/${id}"
+                                  method="POST"
+                                  class="inline-flex"
+                                  onsubmit="return confirm('Are you sure you want to delete this record?')">
+
+                                <input type="hidden"
+                                       name="_token"
+                                       value="${csrfToken}">
+
+                                <input type="hidden"
+                                       name="_method"
+                                       value="DELETE">
+
+                                <button type="submit"
+                                        class="bg-red-600 text-white
+                                               px-3 py-2 rounded-md
+                                               text-sm font-medium
+                                               hover:bg-red-700 cursor-pointer">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
 
                     </td>
 
                 </tr>
             `;
-
         }
 
-
-        // Debounced search
         searchInput.addEventListener('input', function () {
 
-            // Clear previous timeout
             clearTimeout(searchTimeout);
 
-            // Cancel outdated request
             if (courseController) {
                 courseController.abort();
             }
 
-            // Search after 300 milliseconds
             searchTimeout = setTimeout(() => {
 
                 searchCourses(this.value);
@@ -327,4 +375,4 @@
 
     </script>
 
-</x-layouts.app> 
+</x-layouts.app>
